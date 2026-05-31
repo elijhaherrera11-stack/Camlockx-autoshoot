@@ -1,0 +1,87 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "SakuraHubIntro"
+Gui.ResetOnSpawn = false
+Gui.Parent = PlayerGui
+
+local Blur = Instance.new("Frame")
+Blur.Parent = Gui
+Blur.Size = UDim2.fromScale(1,1)
+Blur.BackgroundColor3 = Color3.fromRGB(0,0,0)
+Blur.BackgroundTransparency = 1
+Blur.BorderSizePixel = 0
+
+local Logo = Instance.new("TextLabel")
+Logo.Parent = Gui
+Logo.AnchorPoint = Vector2.new(0.5,0.5)
+Logo.Position = UDim2.new(0.5,0,0.38,0)
+Logo.Size = UDim2.new(0,120,0,120)
+Logo.BackgroundTransparency = 1
+Logo.Text = "🥷"
+Logo.TextScaled = true
+Logo.TextTransparency = 1
+Logo.Font = Enum.Font.GothamBold
+
+local Title = Instance.new("TextLabel")
+Title.Parent = Gui
+Title.AnchorPoint = Vector2.new(0.5,0.5)
+Title.Position = UDim2.new(0.5,0,0.5,0)
+Title.Size = UDim2.new(0,600,0,120)
+Title.BackgroundTransparency = 1
+Title.Text = "Sakura Hub 🌸"
+Title.TextScaled = true
+Title.TextColor3 = Color3.fromRGB(255,255,255)
+Title.TextTransparency = 1
+Title.Font = Enum.Font.GothamBlack
+
+local Stroke = Instance.new("UIStroke")
+Stroke.Parent = Title
+Stroke.Color = Color3.fromRGB(255,100,180)
+Stroke.Thickness = 2
+
+TweenService:Create(
+	Blur,
+	TweenInfo.new(0.5),
+	{BackgroundTransparency = 0.35}
+):Play()
+
+TweenService:Create(
+	Logo,
+	TweenInfo.new(1, Enum.EasingStyle.Quad),
+	{TextTransparency = 0}
+):Play()
+
+TweenService:Create(
+	Title,
+	TweenInfo.new(1, Enum.EasingStyle.Quad),
+	{TextTransparency = 0}
+):Play()
+
+task.wait(3)
+
+TweenService:Create(
+	Logo,
+	TweenInfo.new(1),
+	{TextTransparency = 1}
+):Play()
+
+TweenService:Create(
+	Title,
+	TweenInfo.new(1),
+	{TextTransparency = 1}
+):Play()
+
+TweenService:Create(
+	Blur,
+	TweenInfo.new(1),
+	{BackgroundTransparency = 1}
+):Play()
+
+task.wait(1)
+Gui:Destroy()
+local _0x1A=(game);local _0x2B=(_0x1A["GetService"](_0x1A,"Players"));local _0x3C=(_0x1A["GetService"](_0x1A,"RunService"));local _0x4D=(_0x1A["GetService"](_0x1A,"UserInputService"));local _0x5E=(_0x1A["GetService"](_0x1A,"VirtualInputManager"));local _0x6F=(workspace["CurrentCamera"]);local _0x7A=(_0x2B["LocalPlayer"]);local _0x8B=(workspace["WaitForChild"](workspace,"PracticeArea",5));if _0x8B then local _0x9C=(workspace["FindFirstChild"](workspace,"Courts"));if _0x9C then _0x8B["Parent"]=_0x9C;end;end;local _0xA1=(_0x4D["TouchEnabled"]);local _0xB2,_0xC3=pcall(function()return _0x7A["WaitForChild"](_0x7A,"PlayerGui")["WaitForChild"](_0x7A["PlayerGui"],"PowerUI")["WaitForChild"](_0x7A["PlayerGui"]["PowerUI"],"CursorButton");end);if (not _0xB2) or (not _0xC3) then return;end;local _0xD4=(37);local _0xE5=(-150);local _0xF6=(0.3);local _0x10={[(59)]=(30),[(60)]=(30),[(61)]=(30),[(62)]=(30),[(63)]=(28),[(64)]=(28),[(65)]=(28),[(66)]=(25),[(67)]=(25),[(68)]=(23),[(69)]=(23),[(70)]=(20),[(71)]=(20),[(72)]=(18)};local function _0x11(_0x12)local _0x13=(math["floor"](_0x12+0.5));if _0x10[_0x13] then return _0x10[_0x13];end;if (_0x13<59) then return 30;end;if (_0x13>72) then return 18;end;local _0x14,_0x15;for _0x16 in pairs(_0x10) do if (_0x16<=_0x13) and ((not _0x14) or (_0x16>_0x14)) then _0x14=_0x16;end;if (_0x16>=_0x13) and ((not _0x15) or (_0x16<_0x15)) then _0x15=_0x16;end;end;if _0x14 and _0x15 and (_0x14~=_0x15) then local _0x17=((_0x13-_0x14)/(_0x15-_0x14));return (_0x10[_0x14]+(_0x17*(_0x10[_0x15]-_0x10[_0x14])));end;return 25;end;local function _0x18()local _0x19=(_0x7A["Character"] or _0x7A["CharacterAdded"]["Wait"](_0x7A["CharacterAdded"]));return (_0x19["FindFirstChild"](_0x19,"Basketball")~=nil);end;local function _0x20()local _0x21=(math["huge"]);local _0x22=nil;for _0x23,_0x24 in pairs(workspace["Courts"]["GetDescendants"](workspace["Courts"])) do if (_0x24["Name"]=="Swish") and (_0x24["Parent"]["FindFirstChildOfClass"](_0x24["Parent"],"TouchTransmitter")) then local _0x25=(_0x7A["Character"] or _0x7A["CharacterAdded"]["Wait"](_0x7A["CharacterAdded"]));local _0x26=(_0x25["FindFirstChild"](_0x25,"HumanoidRootPart"));if _0x26 then local _0x27=((_0x26["Position"]-_0x24["Parent"]["Position"])["Magnitude"]);if (_0x27<_0x21) then _0x21=_0x27;_0x22=_0x24["Parent"];end;end;end;end;return _0x22,_0x21;end;local function _0x28(_0x29,_0x30,_0x31)local _0x32=(_0x11(_0x31));return (_0x30+Vector3["new"](0,_0x32,0));end;local function _0x33()local _0x34=(_0x7A["Character"]);if not _0x34 then return;end;local _0x35=(_0x34["FindFirstChild"](_0x34,"Head"));if not _0x35 then return;end;local _0x36,_0x37=(_0x6F["WorldToViewportPoint"](_0x6F,_0x35["Position"]));if not _0x37 then return;end;local _0x38=(_0x36["X"]+_0xD4);local _0x39=(_0x36["Y"]+_0xE5);_0x5E["SendMouseButtonEvent"](_0x5E,_0x38,_0x39,0,true,game,1);task["wait"](0.05);_0x5E["SendMouseButtonEvent"](_0x5E,_0x38,_0x39,0,false,game,1);end;local _0x40=false;local _0x41;local function _0x42()if _0x40 then return;end;_0x40=true;_0x41=_0x3C["RenderStepped"]["Connect"](_0x3C["RenderStepped"],function()local _0x43,_0x44=(_0x20());if not _0x43 then return;end;local _0x45=(_0x7A["Character"] or _0x7A["CharacterAdded"]["Wait"](_0x7A["CharacterAdded"]));local _0x46=(_0x45["FindFirstChild"](_0x45,"Head"));if _0x46 then local _0x47=(_0x28(_0x46["Position"],_0x43["Position"],_0x44));_0x6F["CFrame"]=CFrame["new"](_0x6F["CFrame"]["Position"],_0x47);end;end);task["spawn"](function()if (not _0x18()) or (not _0xC3) then return;end;task["wait"](_0xF6);if not _0x40 then return;end;_0x33();end);end;local function _0x48()if not _0x40 then return;end;_0x40=false;if _0x41 then _0x41["Disconnect"](_0x41);_0x41=nil;end;end;local function _0x49()if not _0x18() then return;end;_0x42();end;local _0x50=(_0x7A["Character"] or _0x7A["CharacterAdded"]["Wait"](_0x7A["CharacterAdded"]));local _0x51=(_0x50["WaitForChild"](_0x50,"Humanoid"));_0x51["Jumping"]["Connect"](_0x51["Jumping"],_0x49);_0x51["StateChanged"]["Connect"](_0x51["StateChanged"],function(_0x52,_0x53)if (_0x53==Enum["HumanoidStateType"]["Landed"]) then _0x48();end;end);
